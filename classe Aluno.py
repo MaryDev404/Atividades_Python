@@ -50,19 +50,35 @@ class Aluno:
         print(f"Idade: {self.get_idade()}")
         print(f"Peso: {self.get_peso_kg()}")
         print(f"Mensalidade: {self.get_mensalidade()}")
+        print("-" * 40)
 
 while True:
     print("*** Sistema de Alunos ***")
     print("1 - Cadastrar aluno")
-    print("2 - Ver alunos cadastrados")
+    print("2 - Ver aluno cadastrado")
     print("3 - Sair")
 
     opcao = input("\nEscolha a opção: ")
 
     if opcao == "1":
         nome = input("Digite o nome do aluno: ")
-        aluno = Aluno(nome)
+        idade = int(input("Digite a idade do aluno: "))
+        peso_kg = float(input("Digite o kg do aluno: "))
+        mensalidade = float(input("Digite a mensalidade do aluno: "))
+        aluno = Aluno(nome, idade, peso_kg, mensalidade)
         print(f"Aluno {nome} cadastrado!")
+        print("")
 
     elif opcao == "2":
-        
+        print("")
+        print("*** Aluno cadastrado ***")
+        print("")
+        aluno.exibir()
+
+    elif opcao == "3":
+        print("Finalizando o programa...")
+        break
+
+    else:
+        print("Opção inválida!")
+        print("")
