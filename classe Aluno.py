@@ -52,6 +52,7 @@ class Aluno:
         print(f"Mensalidade: {self.get_mensalidade()}")
         print("-" * 40)
 
+alunos = []
 while True:
     print("*** Sistema de Alunos ***")
     print("1 - Cadastrar aluno")
@@ -67,14 +68,17 @@ while True:
         mensalidade = float(input("Digite a mensalidade do aluno: "))
         aluno = Aluno(nome, idade, peso_kg, mensalidade)
         print(f"Aluno {nome} cadastrado!")
+        alunos.append(aluno)
         print("")
 
     elif opcao == "2":
         print("")
         print("*** Aluno cadastrado ***")
         print("")
-        aluno.exibir()
-
+        if len(alunos) > 0:
+            for aluno in alunos:
+                aluno.exibir()
+                
     elif opcao == "3":
         print("Finalizando o programa...")
         break
