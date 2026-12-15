@@ -2,8 +2,8 @@ class Conta:
     def __init__(self, titular, saldo,):
         self.__titular = ""
         self.__saldo = 0.0
-        self.set._titular(titular)
-        self.set._saldo(saldo)
+        self.set_titular(titular)
+        self.set_saldo(saldo)
 
     def get_titular(self):
         return self.__titular
@@ -17,6 +17,18 @@ class Conta:
             print(f"Depósito de R${valor} realizado com sucesso!")
         else:
             print("Valor de depósito inválido!")
+
+    def set_titular(self, nome):
+        if nome != "":
+         self.__titular = nome
+        else:
+            print("Nome inválido!")
+
+    def set_saldo(self, valor):
+        if valor >= 0:
+            self.__saldo = valor
+        else:
+             print("Saldo não pode ser negativo!")
 
     def extrato(self):
         print(f"Titular da conta: {self.get_titular()}")
@@ -38,11 +50,12 @@ class ContaCorrente(Conta):
             print("Saldo não pode ser negativo. Operação ignorada")
 
     def sacar(self, valor):
-        if self.limite >= valor:
-            self.limite = self.limite - valor
+        if valor > 0 and valor <= self.get_saldo() + self.get_limite():
+            novo_saldo = self.get_saldo() - valor
+            self.set_saldo(novo_saldo)
             print("Saque realizado com sucesso!")
         else:
-           print("Limite insuficiente!")
+            print("Saldo e limite insuficientes!")
 
     def extrato(self):
         super().extrato()
@@ -71,3 +84,17 @@ class ContaPoupanca(Conta):
     def extrato(self):
         super().extrato()
         print(f"Taxa de rendimento: {self.__taxa_rendimento}%")
+
+c1 = ContaCorrente("Mariana", 1000, 500)
+c2 = ContaPoupanca("Mary", 2000, 2.5)
+
+print("==== Conta Corrente ====")
+c1.extrato()
+c1.depositar(200)
+c1.sacar(300)
+c1.extrato()
+print("-" * 40)
+print("=== Conta Poupança ===")
+c2.extrato()
+c2.render()
+c2.extrato()
